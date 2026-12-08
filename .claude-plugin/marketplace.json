@@ -1,0 +1,12 @@
+{
+  "name": "indrava",
+  "owner": { "name": "Indrava", "url": "https://indrava.net" },
+  "plugins": [
+    {
+      "name": "indrava",
+      "source": "./plugins/indrava",
+      "description": "Skills and the Indrava MCP server for writing, grading, repurposing and scheduling social media posts.",
+      "version": "0.1.0"
+    }
+  ]
+}

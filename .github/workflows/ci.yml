@@ -1,0 +1,20 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifests and skill front matter
+        run: |
+          set -e
+          for f in .claude-plugin/marketplace.json plugins/indrava/.claude-plugin/plugin.json plugins/indrava/.mcp.json; do python3 -m json.tool "$f" >/dev/null; done
+          for f in plugins/indrava/skills/*/SKILL.md; do
+            d=$(basename "$(dirname "$f")")
+            head -1 "$f" | grep -qx -- '---'
+            sed -n 2p "$f" | grep -qx "name: $d" || { echo "$f: name must be $d"; exit 1; }
+            sed -n 3p "$f" | grep -q '^description: ' || { echo "$f: missing description"; exit 1; }
+          done

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "indrava": {
+      "type": "http",
+      "url": "https://api.indrava.net/mcp",
+      "headers": { "Authorization": "Bearer ${INDRAVA_API_KEY}" }
+    }
+  }
+}
