@@ -6,7 +6,7 @@
       "name": "indrava",
       "source": "./plugins/indrava",
       "description": "Skills and the Indrava MCP server for writing, grading, repurposing and scheduling social media posts.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

@@ -1,8 +1,10 @@
 {
   "name": "indrava",
-  "description": "Write, grade, repurpose and schedule social media posts in Indrava.",
-  "version": "0.1.0",
-  "author": { "name": "Indrava" },
+  "description": "Write, grade, repurpose and schedule social media posts, and run Discord partner promotions, in Indrava.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Indrava"
+  },
   "homepage": "https://indrava.forumulate.com",
   "license": "MIT"
 }

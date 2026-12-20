@@ -11,6 +11,7 @@ scheduler. The skills write, grade, repurpose and schedule posts through the Ind
 | `indrava-repurpose`      | turns one article, release or post into a set of channel-fit drafts                  |
 | `indrava-scheduler`      | picks times, fills the queue, reschedules and retries                                |
 | `indrava-cli`            | drives the `indrava` command line (every API operation is a command)                 |
+| `indrava-discord-promotions` | runs Discord partner promotions: one file, plan, test send, live send, edits, unsend |
 
 An MCP tool is the operation id with the dot written as an underscore: `posts.save` is `posts_save`.
 
@@ -21,7 +22,7 @@ An MCP tool is the operation id with the dot written as an underscore: `posts.sa
     /plugin marketplace add IndravaPosting/indrava-skills
     /plugin install indrava@indrava
 
-The plugin bundles the five skills and registers the remote MCP server, authenticated with
+The plugin bundles the six skills and registers the remote MCP server, authenticated with
 `INDRAVA_API_KEY` (set it before starting Claude Code).
 
 ## Install without the plugin
