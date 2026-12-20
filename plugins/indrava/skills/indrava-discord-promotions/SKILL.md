@@ -7,7 +7,7 @@ description: Run Discord partner promotions in Indrava, from partners and groups
 
 A partner broadcast sends one message to many partner Discord servers through each partner's own
 webhook. Each partner gets its own name, roles, variables and language. Keep the whole broadcast
-in one file and drive it with the `indrava` CLI (0.3.0 or newer: `npm i -g @indrava/cli`). Every
+in one file and drive it with the `indrava` CLI (0.3.2 or newer: `npm i -g @indrava/cli`). Every
 step also exists as an MCP tool (`broadcasts_*`, `posts_*`).
 
 ## Rules
@@ -57,9 +57,11 @@ vars:
   ends: "2026-12-24T18:00:00Z"   # a time with an offset
 ```
 
-- **Blocks:** `text` (with `accessory: { thumbnail | button }`), `gallery` (1 to 10), `separator`,
+- **Blocks** are keyed by their kind, never `{ type: text }`; `indrava broadcast schema` prints every
+  key. `text` (with `accessory: { thumbnail | button }`), `gallery` (1 to 10), `separator`,
   `file`, `buttons`, `collapsible` and `container`. A number is the part's file, counted from 0;
-  a path is uploaded for you. Or use classic `embed`/`embeds` plus `buttons`, with `layout: card`
+  a path is uploaded for you; a media id also works. Blocks, embeds and buttons under `settings` are
+  every part's unless a part has its own. Or use classic `embed`/`embeds` plus `buttons`, with `layout: card`
   to frame them.
 - **Per part:** `silent`, `suppressEmbeds`, `senderName`, `senderAvatarUrl`, `tts`, `delay`, `poll`.
 - **Pings:** each partner's roles go on the first part. A part that writes `{partner.roles}`
@@ -75,11 +77,12 @@ vars:
 ## 3. Check, preview, test, send
 
     indrava broadcast plan -f promo.yaml              # who gets what, every problem; exit 1 on any
-    indrava broadcast preview -f promo.yaml --partner <key> --out preview.html   # nothing is sent
+    indrava broadcast preview -f promo.yaml --out preview.html   # the group's only partner, or --partner <key> (plan lists keys)
     indrava broadcast send -f promo.yaml --test       # every part, test group only
     indrava broadcast send -f promo.yaml --yes        # live, only after the person says so
 
-Running the same file again returns the same post, and `--again` makes a new one. The send waits
+Running the same file again returns the same post, and `--again` makes a new one, even when the same
+content went out within 24 hours (or put `allowDuplicate: true` at the top of the file). The send waits
 for every part, reports per part how many partners got it and why any failed, then schedules the
 file's timed edits and replies.
 
